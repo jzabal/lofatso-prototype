@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lofatso - Prototype</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .screen {
+            display: none;
+        }
+        .screen.active {
+            display: block;
+        }
+        .timeline-item .icon-wrapper {
+            background-color: #e5e7eb; /* gray-200 */
+            color: #6b7280; /* gray-500 */
+        }
+        .timeline-item.completed .icon-wrapper {
+            background-color: #ec4899; /* pink-500 */
+            color: white;
+        }
+        .timeline-item.active .icon-wrapper {
+            background-color: #3b82f6; /* blue-500 */
+            color: white;
+        }
+        .timeline-line {
+            background-color: #e5e7eb; /* gray-200 */
+        }
+        .timeline-line-progress {
+            background-color: #ec4899; /* pink-500 */
+            transition: width 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <div id="app-container" class="max-w-sm mx-auto bg-white shadow-lg min-h-screen relative pb-20">
+        
+        <!-- REGISTER -->
+        <div id="screen-register" class="screen p-6 active">
+            <div class="text-center mb-8">
+                <!-- Logo Lofatso: cambia el src por el nombre de tu archivo -->
+                <img src="lofatsologo.png" alt="Lofatso logo" class="w-24 h-24 mx-auto mb-4 object-contain">
+                <h1 class="text-3xl font-bold text-pink-600">Lofatso</h1>
+                <p class="text-gray-500 mt-1">your health, our priority</p>
+            </div>
+
+            <form id="register-form" class="space-y-4">
+                <h2 class="text-lg font-semibold border-b pb-2">Create your account</h2>
+                <input type="text" placeholder="Full name" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-pink-500" required>
+                <input type="email" placeholder="Email" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-pink-500" required>
+                <input type="password" placeholder="Password" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-pink-500" required>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="number" placeholder="Height (cm)" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-pink-500">
+                    <input type="number" placeholder="Weight (kg)" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-pink-500">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="text" placeholder="Gender" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-pink-500">
+                    <input type="number" placeholder="Age" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-pink-500">
+                </div>
+                <div>
+                    <label class="font-medium text-gray-700">Restrictions</label>
+                    <div class="grid grid-cols-2 gap-2 mt-2">
+                        <label class="flex items-center space-x-2 p-2 border rounded-lg"><input type="checkbox" class="form-checkbox text-pink-600"> <span>Diabetic</span></label>
+                        <label class="flex items-center space-x-2 p-2 border rounded-lg"><input type="checkbox" class="form-checkbox text-pink-600"> <span>Celiac</span></label>
+                        <label class="flex items-center space-x-2 p-2 border rounded-lg"><input type="checkbox" class="form-checkbox text-pink-600"> <span>Vegan</span></label>
+                        <label class="flex items-center space-x-2 p-2 border rounded-lg"><input type="checkbox" class="form-checkbox text-pink-600"> <span>Allergies</span></label>
+                    </div>
+                </div>
+                <div>
+                    <label for="plan-upload" class="block font-medium text-gray-700 mb-2">Upload your meal plan</label>
+                    <input type="file" id="plan-upload" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-pink-50 file:text-pink-700 hover:file:bg-pink-100">
+                </div>
+                <button type="submit" class="w-full bg-pink-600 text-white font-bold py-3 rounded-lg hover:bg-pink-700 transition-colors">Continue</button>
+            </form>
+        </div>
+
+        <!-- HOME -->
+        <div id="screen-home" class="screen">
+            <header class="p-6 flex items-center space-x-3">
+                <!-- Logo pequeño en el header -->
+                <img src="lofatsologo.png" alt="Lofatso logo" class="w-10 h-10 rounded-full object-contain">
+                <div>
+                    <h1 id="welcome-message" class="text-2xl font-bold">Hello, User!</h1>
+                    <p class="text-gray-500 text-sm">Today is Tuesday – Lunch</p>
+                </div>
+            </header>
+            <main class="px-6 space-y-8 pb-6">
+                <section>
+                    <h2 class="text-lg font-semibold mb-3">Your meal for today</h2>
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                        <img class="w-full h-40 object-cover" src="https://placehold.co/600x400/fbcfe8/ec4899?text=Grilled+Chicken" alt="Grilled chicken with vegetables">
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold">Grilled chicken with vegetables</h3>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded-full"> 🥗 Gluten-free</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full"> ⚡ High protein</span>
+                            </div>
+                            <button class="add-to-cart-btn w-full mt-4 bg-pink-600 text-white font-bold py-2 rounded-lg hover:bg-pink-700 transition-colors" data-name="Grilled chicken with vegetables" data-price="12.50">Order now</button>
+                        </div>
+                    </div>
+                </section>
+                
+                <section>
+                    <h2 class="text-lg font-semibold mb-3">Compatible options</h2>
+                    <div class="flex overflow-x-auto space-x-4 pb-4 no-scrollbar">
+                        <!-- EXISTENTES -->
+                        <div class="flex-shrink-0 w-64 bg-white rounded-xl shadow-md overflow-hidden">
+                            <img class="w-full h-32 object-cover" src="https://placehold.co/400x300/fecaca/ef4444?text=Vegan+Poke" alt="Vegan tofu poke bowl">
+                            <div class="p-3">
+                                <h4 class="font-bold">Vegan tofu poke</h4>
+                                <p class="text-sm text-gray-500">450 kcal</p>
+                                <div class="flex space-x-1 mt-1">
+                                    <span class="bg-yellow-100 text-yellow-800 text-xs font-semibold px-2 py-0.5 rounded-full"> 🌱 Vegan</span>
+                                </div>
+                                <button class="add-to-cart-btn w-full mt-3 bg-gray-200 text-gray-800 font-bold py-2 rounded-lg hover:bg-gray-300 transition-colors text-sm" data-name="Vegan tofu poke" data-price="11.00">Add</button>
+                            </div>
+                        </div>
+                        <div class="flex-shrink-0 w-64 bg-white rounded-xl shadow-md overflow-hidden">
+                            <img class="w-full h-32 object-cover" src="https://placehold.co/400x300/bae6fd/0ea5e9?text=Salmon+Salad" alt="Grilled salmon salad">
+                            <div class="p-3">
+                                <h4 class="font-bold">Salmon salad</h4>
+                                <p class="text-sm text-gray-500">520 kcal</p>
+                                <div class="flex space-x-1 mt-1">
+                                    <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-0.5 rounded-full"> 🐟 Omega 3</span>
+                                </div>
+                                <button class="add-to-cart-btn w-full mt-3 bg-gray-200 text-gray-800 font-bold py-2 rounded-lg hover:bg-gray-300 transition-colors text-sm" data-name="Salmon salad" data-price="14.00">Add</button>
+                            </div>
+                        </div>
+                        <div class="flex-shrink-0 w-64 bg-white rounded-xl shadow-md overflow-hidden">
+                            <img class="w-full h-32 object-cover" src="https://placehold.co/400x300/c7d2fe/6366f1?text=Turkey+Wrap" alt="Turkey and avocado wrap">
+                            <div class="p-3">
+                                <h4 class="font-bold">Turkey and avocado wrap</h4>
+                                <p class="text-sm text-gray-500">480 kcal</p>
+                                <div class="flex space-x-1 mt-1">
+                                    <span class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2 py-0.5 rounded-full"> 🥑 Healthy fat</span>
+                                </div>
+                                <button class="add-to-cart-btn w-full mt-3 bg-gray-200 text-gray-800 font-bold py-2 rounded-lg hover:bg-gray-300 transition-colors text-sm" data-name="Turkey and avocado wrap" data-price="9.50">Add</button>
+                            </div>
+                        </div>
+
+                        <!-- NUEVAS OPCIONES EXTRA -->
+                        <div class="flex-shrink-0 w-64 bg-white rounded-xl shadow-md overflow-hidden">
+                            <img class="w-full h-32 object-cover" src="https://placehold.co/400x300/fde68a/f97316?text=Quinoa+Bowl" alt="Quinoa bowl with veggies">
+                            <div class="p-3">
+                                <h4 class="font-bold">Quinoa bowl with veggies</h4>
+                                <p class="text-sm text-gray-500">430 kcal</p>
+                                <div class="flex space-x-1 mt-1">
+                                    <span class="bg-green-100 text-green-800 text-xs font-semibold px-2 py-0.5 rounded-full"> 🌾 High fiber</span>
+                                </div>
+                                <button class="add-to-cart-btn w-full mt-3 bg-gray-200 text-gray-800 font-bold py-2 rounded-lg hover:bg-gray-300 transition-colors text-sm" data-name="Quinoa bowl with veggies" data-price="10.50">Add</button>
+                            </div>
+                        </div>
+
+                        <div class="flex-shrink-0 w-64 bg-white rounded-xl shadow-md overflow-hidden">
+                            <img class="w-full h-32 object-cover" src="https://placehold.co/400x300/fee2e2/b91c1c?text=Protein+Pancakes" alt="Protein pancakes">
+                            <div class="p-3">
+                                <h4 class="font-bold">Protein oatmeal pancakes</h4>
+                                <p class="text-sm text-gray-500">390 kcal</p>
+                                <div class="flex space-x-1 mt-1">
+                                    <span class="bg-purple-100 text-purple-800 text-xs font-semibold px-2 py-0.5 rounded-full"> 💪 High protein</span>
+                                </div>
+                                <button class="add-to-cart-btn w-full mt-3 bg-gray-200 text-gray-800 font-bold py-2 rounded-lg hover:bg-gray-300 transition-colors text-sm" data-name="Protein oatmeal pancakes" data-price="8.50">Add</button>
+                            </div>
+                        </div>
+
+                        <div class="flex-shrink-0 w-64 bg-white rounded-xl shadow-md overflow-hidden">
+                            <img class="w-full h-32 object-cover" src="https://placehold.co/400x300/d1fae5/047857?text=Low+Carb+Pasta" alt="Low carb pasta">
+                            <div class="p-3">
+                                <h4 class="font-bold">Low-carb veggie pasta</h4>
+                                <p class="text-sm text-gray-500">410 kcal</p>
+                                <div class="flex space-x-1 mt-1">
+                                    <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2 py-0.5 rounded-full"> 🍝 Low-carb</span>
+                                </div>
+                                <button class="add-to-cart-btn w-full mt-3 bg-gray-200 text-gray-800 font-bold py-2 rounded-lg hover:bg-gray-300 transition-colors text-sm" data-name="Low-carb veggie pasta" data-price="13.00">Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- CART -->
+        <div id="screen-cart" class="screen">
+            <header class="p-6 border-b">
+                <h1 class="text-2xl font-bold text-center">My Cart</h1>
+            </header>
+            <main id="cart-items-container" class="p-6 space-y-4"></main>
+            <footer id="cart-footer" class="p-6 border-t absolute bottom-20 w-full bg-white"></footer>
+        </div>
+
+        <!-- PAYMENT (NUEVA PANTALLA) -->
+        <div id="screen-payment" class="screen p-6">
+            <header class="mb-6">
+                <h1 class="text-2xl font-bold text-center">Payment</h1>
+                <p class="text-center text-gray-500 mt-1">Secure checkout for your Lofatso order</p>
+            </header>
+
+            <div class="mb-4 p-4 bg-pink-50 rounded-lg flex justify-between items-center">
+                <span class="text-gray-700 font-medium">Order total</span>
+                <span id="payment-total-amount" class="text-xl font-bold text-pink-600">$0.00</span>
+            </div>
+
+            <form id="payment-form" class="space-y-4">
+                <div>
+                    <p class="font-medium text-gray-700 mb-2">Payment method</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-2 p-2 border rounded-lg">
+                            <input type="radio" name="payment-method" value="card" class="text-pink-600" checked>
+                            <span>Credit / Debit card</span>
+                        </label>
+                        <label class="flex items-center space-x-2 p-2 border rounded-lg">
+                            <input type="radio" name="payment-method" value="wallet" class="text-pink-600">
+                            <span>Digital wallet (demo)</span>
+                        </label>
+                        <label class="flex items-center space-x-2 p-2 border rounded-lg">
+                            <input type="radio" name="payment-method" value="cash" class="text-pink-600">
+                            <span>Cash on delivery</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Datos de tarjeta solo para prototipo, no hay cobro real -->
+                <div id="card-fields" class="space-y-3">
+                    <input type="text" placeholder="Cardholder name" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-pink-500">
+                    <input type="text" placeholder="Card number" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-pink-500">
+                    <div class="grid grid-cols-2 gap-3">
+                        <input type="text" placeholder="MM/YY" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-pink-500">
+                        <input type="text" placeholder="CVV" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-pink-500">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-pink-600 text-white font-bold py-3 rounded-lg hover:bg-pink-700 transition-colors mt-4">
+                    Pay and place order
+                </button>
+
+                <button type="button" id="back-to-cart-btn" class="w-full mt-2 border border-gray-300 text-gray-700 font-semibold py-2 rounded-lg hover:bg-gray-50">
+                    Back to cart
+                </button>
+            </form>
+        </div>
+
+        <!-- ORDER STATUS -->
+        <div id="screen-status" class="screen p-6 text-center">
+            <header class="mb-8">
+                <h1 id="order-id-header" class="text-2xl font-bold">Order #12345</h1>
+                <p id="order-status-text" class="text-gray-600 mt-2 text-lg">Your order has been received by the kitchen.</p>
+            </header>
+            
+            <div class="relative w-full my-12">
+                <div class="absolute left-0 top-1/2 w-full h-1 -translate-y-1/2 timeline-line">
+                    <div id="timeline-progress" class="h-full timeline-line-progress" style="width: 0%;"></div>
+                </div>
+
+                <div class="relative flex justify-between">
+                    <div id="status-received" class="timeline-item active">
+                        <div class="icon-wrapper w-12 h-12 rounded-full flex items-center justify-center mx-auto transition-colors duration-500"><i data-lucide="check"></i></div>
+                        <p class="mt-2 text-sm">Received</p>
+                    </div>
+                    <div id="status-preparing" class="timeline-item">
+                        <div class="icon-wrapper w-12 h-12 rounded-full flex items-center justify-center mx-auto transition-colors duration-500"><i data-lucide="chef-hat"></i></div>
+                        <p class="mt-2 text-sm">Preparing</p>
+                    </div>
+                    <div id="status-on-its-way" class="timeline-item">
+                        <div class="icon-wrapper w-12 h-12 rounded-full flex items-center justify-center mx-auto transition-colors duration-500"><i data-lucide="bike"></i></div>
+                        <p class="mt-2 text-sm">On its way</p>
+                    </div>
+                    <div id="status-delivered" class="timeline-item">
+                        <div class="icon-wrapper w-12 h-12 rounded-full flex items-center justify-center mx-auto transition-colors duration-500"><i data-lucide="package-check"></i></div>
+                        <p class="mt-2 text-sm">Delivered</p>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="back-to-home-btn" class="mt-16 w-full bg-pink-600 text-white font-bold py-3 rounded-lg hover:bg-pink-700 transition-colors">Back to home</button>
+        </div>
+        
+        <!-- ORDERS HISTORY -->
+        <div id="screen-orders" class="screen">
+            <header class="p-6 border-b">
+                <h1 class="text-2xl font-bold text-center">My Orders</h1>
+            </header>
+            <main id="order-history-container" class="p-6 space-y-4">
+                <div class="text-center text-gray-500 mt-10">
+                    <p>You have no orders yet.</p>
+                    <p>Make your first order to see it here!</p>
+                </div>
+            </main>
+        </div>
+
+        <!-- PROFILE -->
+        <div id="screen-profile" class="screen p-6">
+            <header class="mb-8">
+                <h1 class="text-2xl font-bold text-center">My Profile</h1>
+            </header>
+            <form id="profile-form" class="space-y-4">
+                <input id="profile-name" type="text" placeholder="Full name" class="w-full p-3 border rounded-lg bg-gray-100">
+                <input id="profile-email" type="email" placeholder="Email" class="w-full p-3 border rounded-lg bg-gray-100" readonly>
+                <input id="profile-address" type="text" placeholder="Delivery address" class="w-full p-3 border rounded-lg">
+
+                <div>
+                    <label class="font-medium text-gray-700">Restrictions</label>
+                    <div id="profile-restrictions" class="grid grid-cols-2 gap-2 mt-2">
+                        <!-- Aquí podrías inyectar las restricciones seleccionadas del registro -->
+                    </div>
+                </div>
+                <div>
+                    <label for="plan-upload-profile" class="block font-medium text-gray-700 mb-2">Update meal plan</label>
+                    <input type="file" id="plan-upload-profile" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-pink-50 file:text-pink-700 hover:file:bg-pink-100">
+                </div>
+                <button type="submit" class="w-full bg-pink-600 text-white font-bold py-3 rounded-lg hover:bg-pink-700 transition-colors">Save Changes</button>
+            </form>
+        </div>
+
+        <!-- BOTTOM NAV -->
+        <nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 max-w-sm mx-auto bg-white border-t flex justify-around h-16 items-center" style="display: none;">
+            <button class="nav-btn p-2 rounded-lg" data-screen="home">
+                <i data-lucide="home"></i>
+                <span class="sr-only">Home</span>
+            </button>
+            <button class="nav-btn p-2 rounded-lg relative" data-screen="cart">
+                <i data-lucide="shopping-cart"></i>
+                <span id="cart-badge" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center" style="display: none;">0</span>
+                <span class="sr-only">Cart</span>
+            </button>
+            <button class="nav-btn p-2 rounded-lg" data-screen="orders">
+                <i data-lucide="package"></i>
+                <span class="sr-only">My orders</span>
+            </button>
+            <button class="nav-btn p-2 rounded-lg" data-screen="profile">
+                <i data-lucide="user"></i>
+                <span class="sr-only">Profile</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // --- APPLICATION STATE ---
+        const appState = {
+            user: {
+                name: '',
+                email: '',
+                profile: {},
+                restrictions: []
+            },
+            cart: [],
+            orderHistory: [],
+            currentOrder: null,
+            activeScreen: 'register'
+        };
+
+        let paymentTotal = 0;
+
+        // --- DOM ELEMENTS ---
+        const screens = document.querySelectorAll('.screen');
+        const nav = document.getElementById('bottom-nav');
+        const navBtns = document.querySelectorAll('.nav-btn');
+        const cartBadge = document.getElementById('cart-badge');
+
+        // --- CORE FUNCTIONS ---
+        const showScreen = (screenId) => {
+            screens.forEach(screen => {
+                screen.classList.remove('active');
+                if (screen.id === `screen-${screenId}`) {
+                    screen.classList.add('active');
+                }
+            });
+            appState.activeScreen = screenId;
+            updateNav();
+            
+            if (screenId === 'cart') renderCart();
+            if (screenId === 'orders') renderOrderHistory();
+            if (screenId === 'profile') renderProfile();
+        };
+
+        const updateNav = () => {
+            navBtns.forEach(btn => {
+                if (btn.dataset.screen === appState.activeScreen) {
+                    btn.classList.add('text-pink-600');
+                    btn.classList.remove('text-gray-500');
+                } else {
+                    btn.classList.add('text-gray-500');
+                    btn.classList.remove('text-pink-600');
+                }
+            });
+        };
+
+        // --- REGISTRATION ---
+        document.getElementById('register-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const form = e.target;
+            appState.user.name = form.elements[0].value;
+            appState.user.email = form.elements[1].value;
+            document.getElementById('welcome-message').textContent = `Hello, ${appState.user.name}!`;
+            nav.style.display = 'flex';
+            showScreen('home');
+        });
+
+        // --- HOME: ADD TO CART ---
+        document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const name = e.target.dataset.name;
+                const price = parseFloat(e.target.dataset.price);
+                const existingItem = appState.cart.find(item => item.name === name);
+
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    appState.cart.push({ name, price, quantity: 1 });
+                }
+                updateCartBadge();
+
+                const originalText = e.target.innerHTML;
+                e.target.innerHTML = 'Added! ✓';
+                e.target.classList.add('bg-pink-500', 'text-white');
+                setTimeout(() => {
+                    e.target.innerHTML = originalText;
+                    e.target.classList.remove('bg-pink-500', 'text-white');
+                }, 1500);
+            });
+        });
+        
+        // --- CART RENDER ---
+        const renderCart = () => {
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+            container.innerHTML = '';
+            footer.innerHTML = '';
+
+            if (appState.cart.length === 0) {
+                container.innerHTML = `<div class="text-center text-gray-500 mt-10">
+                    <p>Your cart is empty.</p>
+                    <p>Add products from the home screen.</p>
+                </div>`;
+                // reset total
+                paymentTotal = 0;
+                const paymentTotalElement = document.getElementById('payment-total-amount');
+                if (paymentTotalElement) paymentTotalElement.textContent = '$0.00';
+                return;
+            }
+
+            let subtotal = 0;
+            appState.cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                container.innerHTML += `
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div>
+                            <p class="font-semibold">${item.name}</p>
+                            <p class="text-sm text-gray-600">$${item.price.toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button class="quantity-btn bg-gray-200 rounded-full w-7 h-7" data-index="${index}" data-action="decrease">-</button>
+                            <span class="font-bold w-4 text-center">${item.quantity}</span>
+                            <button class="quantity-btn bg-gray-200 rounded-full w-7 h-7" data-index="${index}" data-action="increase">+</button>
+                        </div>
+                        <p class="font-bold w-16 text-right">$${itemTotal.toFixed(2)}</p>
+                    </div>
+                `;
+            });
+
+            const total = subtotal;
+            paymentTotal = total;
+
+            footer.innerHTML = `
+                <div class="space-y-2 mb-4">
+                    <div class="flex justify-between text-gray-600"><span>Subtotal:</span><span>$${subtotal.toFixed(2)}</span></div>
+                    <div class="flex justify-between font-bold text-lg"><span>Total:</span><span>$${total.toFixed(2)}</span></div>
+                </div>
+                <button id="confirm-order-btn" class="w-full bg-pink-600 text-white font-bold py-3 rounded-lg hover:bg-pink-700 transition-colors">Proceed to payment</button>
+            `;
+
+            const paymentTotalElement = document.getElementById('payment-total-amount');
+            if (paymentTotalElement) paymentTotalElement.textContent = `$${total.toFixed(2)}`;
+        };
+
+        // --- ORDER STATUS SIMULATION ---
+        let statusInterval;
+        const startOrderStatusSimulation = () => {
+            clearInterval(statusInterval);
+            
+            const orderId = Math.floor(10000 + Math.random() * 90000);
+            appState.currentOrder.id = orderId;
+            document.getElementById('order-id-header').textContent = `Order #${orderId}`;
+
+            const statuses = ['received', 'preparing', 'on-its-way', 'delivered'];
+            const statusTexts = {
+                received: "Your order has been received by the kitchen.",
+                preparing: "We are preparing your healthy meal.",
+                'on-its-way': "Your driver is on the way to your address.",
+                delivered: "Enjoy your meal! Your order has arrived."
+            };
+            
+            let currentStatusIndex = 0;
+
+            const updateStatusUI = () => {
+                const currentStatus = statuses[currentStatusIndex];
+                document.getElementById('order-status-text').textContent = statusTexts[currentStatus];
+
+                const progressWidth = (currentStatusIndex / (statuses.length - 1)) * 100;
+                document.getElementById('timeline-progress').style.width = `${progressWidth}%`;
+                
+                statuses.forEach((status, index) => {
+                    const el = document.getElementById(`status-${status}`);
+                    el.classList.remove('active', 'completed');
+                    if (index < currentStatusIndex) {
+                        el.classList.add('completed');
+                    } else if (index === currentStatusIndex) {
+                        el.classList.add('active');
+                    }
+                });
+
+                if (currentStatus === 'delivered') {
+                    appState.currentOrder.status = 'Delivered';
+                    clearInterval(statusInterval);
+                }
+            };
+            
+            updateStatusUI();
+            statusInterval = setInterval(() => {
+                if (currentStatusIndex < statuses.length - 1) {
+                    currentStatusIndex++;
+                    updateStatusUI();
+                }
+            }, 10000);
+        };
+
+        // --- ORDER HISTORY ---
+        const renderOrderHistory = () => {
+            const container = document.getElementById('order-history-container');
+            container.innerHTML = '';
+            
+            if (appState.orderHistory.length === 0) {
+                container.innerHTML = `<div class="text-center text-gray-500 mt-10">
+                    <p>You have no orders yet.</p>
+                    <p>Make your first order to see it here!</p>
+                </div>`;
+                return;
+            }
+
+            [...appState.orderHistory].reverse().forEach(order => {
+                container.innerHTML += `
+                    <div class="p-4 border rounded-lg bg-white shadow-sm">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="font-bold">Order #${order.id}</p>
+                                <p class="text-sm text-gray-500">${order.date}</p>
+                            </div>
+                            <span class="text-xs font-semibold px-2 py-1 rounded-full ${order.status === 'Delivered' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}">${order.status}</span>
+                        </div>
+                        <ul class="mt-2 text-sm list-disc list-inside text-gray-700">
+                            ${order.items.map(item => `<li>${item.quantity}x ${item.name}</li>`).join('')}
+                        </ul>
+                        <div class="text-right font-bold mt-2">$${order.total.toFixed(2)}</div>
+                        <button class="repeat-order-btn w-full mt-3 bg-gray-200 text-gray-800 font-bold py-2 rounded-lg hover:bg-gray-300 transition-colors text-sm">Repeat order</button>
+                    </div>
+                `;
+            });
+        };
+
+        // --- PROFILE ---
+        const renderProfile = () => {
+            document.getElementById('profile-name').value = appState.user.name;
+            document.getElementById('profile-email').value = appState.user.email;
+        };
+        
+        // --- GLOBAL EVENT HANDLING ---
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', () => showScreen(btn.dataset.screen));
+        });
+
+        document.body.addEventListener('click', (e) => {
+            // Quantity buttons in cart
+            if (e.target.matches('.quantity-btn')) {
+                const index = parseInt(e.target.dataset.index);
+                const action = e.target.dataset.action;
+                if (action === 'increase') {
+                    appState.cart[index].quantity++;
+                } else if (action === 'decrease') {
+                    appState.cart[index].quantity--;
+                    if (appState.cart[index].quantity === 0) {
+                        appState.cart.splice(index, 1);
+                    }
+                }
+                renderCart();
+                updateCartBadge();
+            }
+            
+            // Ir a pago desde el carrito
+            if (e.target.id === 'confirm-order-btn') {
+                const paymentTotalElement = document.getElementById('payment-total-amount');
+                if (paymentTotalElement) paymentTotalElement.textContent = `$${paymentTotal.toFixed(2)}`;
+                showScreen('payment');
+            }
+
+            // Back to home button en status
+            if (e.target.id === 'back-to-home-btn') {
+                showScreen('home');
+            }
+        });
+
+        // Botón volver al carrito desde pago
+        document.getElementById('back-to-cart-btn').addEventListener('click', () => {
+            showScreen('cart');
+        });
+
+        // Cambio de método de pago: esconder/mostrar campos de tarjeta
+        document.querySelectorAll('input[name="payment-method"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const method = e.target.value;
+                const cardFields = document.getElementById('card-fields');
+                if (method === 'card') {
+                    cardFields.style.display = 'block';
+                } else {
+                    cardFields.style.display = 'none';
+                }
+            });
+        });
+
+        // FORM PAGO: aquí se crea realmente la orden (prototipo)
+        document.getElementById('payment-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (appState.cart.length === 0) {
+                showScreen('home');
+                return;
+            }
+
+            const newOrder = {
+                id: '...',
+                date: new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' }),
+                items: [...appState.cart],
+                total: appState.cart.reduce((sum, item) => sum + item.price * item.quantity, 0),
+                status: 'Received'
+            };
+            appState.orderHistory.push(newOrder);
+            appState.currentOrder = newOrder;
+            appState.cart = [];
+            updateCartBadge();
+
+            showScreen('status');
+            startOrderStatusSimulation();
+        });
+
+        // --- HELPER FUNCTIONS ---
+        const updateCartBadge = () => {
+            const totalItems = appState.cart.reduce((sum, item) => sum + item.quantity, 0);
+            if (totalItems > 0) {
+                cartBadge.textContent = totalItems;
+                cartBadge.style.display = 'flex';
+            } else {
+                cartBadge.style.display = 'none';
+            }
+        };
+
+        // --- INITIALIZATION ---
+        showScreen('register');
+    });
+    </script>
+</body>
+</html>
